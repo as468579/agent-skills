@@ -1,6 +1,6 @@
 # Evidence Pack Contract (`evidence-pack/1`) & Patch Schema
 
-Single source of truth for the file-based handoff contract between `deep-research`, `write-doc`, and `deep-study`.
+Single source of truth for the file-based handoff contract between `deep-research`, `write-studio` (`mode="doc"`), and `deep-study`.
 
 ---
 
@@ -102,7 +102,7 @@ Distinguish intentionally excluded areas from genuine evidence gaps so reviewers
 
 ## 3. Targeted Patch Request Schema (`ResearchPatchRequest`)
 
-Emitted by `write-doc` reviewers (or `deep-study` during refinement cycles) whenever a defect requires new or re-verified primary evidence rather than prose editing.
+Emitted by `write-studio` (`mode="doc"`) reviewers (or `deep-study` during refinement cycles) whenever a defect requires new or re-verified primary evidence rather than prose editing.
 
 ```yaml
 patch_request:
@@ -121,4 +121,4 @@ patch_request:
 1. Research ONLY the listed `items[]` (or missing `tier: extended` entries—plus unit-scoped `problem`/`assumption`/`illustration` rows when `coverage_facets` is requested—on `light_to_deep_upgrade`).
 2. Append new `C#`, `CL#`, `S#`, `CF#` rows (including optional `kind`/`applies_to` columns when active) or update invalidated rows in place without deleting unrelated verified rows or rewriting an entire decomposition tree.
 3. Increment `pack_rev` by 1 and update `as_of` if newer sources were verified.
-4. Return a compact **Patch Delta Summary** listing added/modified IDs so `write-doc` revises only affected sections.
+4. Return a compact **Patch Delta Summary** listing added/modified IDs so `write-studio` revises only affected sections.
