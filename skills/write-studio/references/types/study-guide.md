@@ -1,4 +1,4 @@
-# Document Profile: `study` (Zero-Background Deconstruction & First-Principles Study Guide)
+# Document Profile: `study-guide` (Zero-Background Deconstruction & First-Principles Study Guide)
 
 Write a highly readable, logically stacked study document for an **intelligent adult with zero prior background in the target domain** (any domain: finance, law, medicine, physics, history, policy, software, AI). Combine a lightweight **top-down deconstruction** (core problems, key assumptions, top-level structural map) with strict **bottom-up step-by-step logical stacking** at moderate knowledge density.
 

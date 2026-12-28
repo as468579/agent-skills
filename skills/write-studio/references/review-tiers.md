@@ -1,7 +1,8 @@
 # Two-Tier Independent Review & Refinement Protocol
 
-Adversarial review rules for `write-studio` `doc` mode. Never rely on the
-drafter's own self-check alone.
+Adversarial review rules for `write-studio` document routes (`workflows/doc.md`).
+Loaded **only after drafting completes** (Stage 2). Never rely on the drafter's
+own self-check alone.
 
 ---
 
@@ -9,7 +10,7 @@ drafter's own self-check alone.
 
 | `doc_type` | Review Tier | Independent Reviewers | Reviewer Model Tier | Max Auto Cycles |
 | :--- | :--- | :--- | :--- | :--- |
-| **`study`** (`light` & `deep`) | **Tier A (Triple)** | 3 parallel independent heterogeneous reviewers | `flagship` | 2 |
+| **`study-guide`** (`light` & `deep`) | **Tier A (Triple)** | 3 parallel independent heterogeneous reviewers | `flagship` | 2 |
 | **`design-doc`** | **Tier A (Triple)** | 3 parallel independent heterogeneous reviewers | `flagship` | 2 |
 | **`brief`** | **Tier A (Triple)** | 3 parallel independent heterogeneous reviewers | `flagship` | 2 |
 | **`readme`** | **Tier B (Single)** | 1 independent heterogeneous reviewer | `balanced` | 2 |
@@ -24,22 +25,23 @@ drafter's own self-check alone.
 3. **Cross-Platform Fallback (No Fake Multi-Review)**:
    - On hosts supporting parallel workers or external `*-bridge` pipelines: dispatch all reviewers concurrently in one turn.
    - On hosts lacking parallel multi-model workers: run **isolated sequential review passes** (one clean-context pass per reviewer role) and explicitly disclose the sequential fallback in the summary.
-   - **Hard Prohibition**: Never disguise a single same-context self-check as 3 independent reviewers or silently lower the quality gate.
-4. **Zero-Issue Allowed Rule (Mandatory in Every Reviewer Brief)**:
+   - **Hard Prohibition**: Never disguise a single same-context self-check as 3 independent reviewers or silently lower the quality gate. If required independent reviewers are unavailable or `model-router` cannot reach quorum, explicitly mark the deliverable as **incomplete review / draft status** instead of reporting a full independent pass.
+4. **Local Adapter Policy Override**: Honor explicit `review_policy_override` settings in `references/local-adapter.md` (e.g., vendor allowlist for confidential documents, or `review_tier: 0` when external review is forbidden) and note the active override in the delivery summary.
+5. **Zero-Issue Allowed Rule (Mandatory in Every Reviewer Brief)**:
    - Explicitly instruct every reviewer: *"Returning `VERDICT: PASS` with 0 Blocker and 0 Major findings is valid and expected when the draft meets all criteria. Never invent cosmetic issues or artificial rewrites."*
 
 ---
 
 ## 3. Role Rubrics
 
-### Tier A: Triple Parallel Review (`study`, `design-doc`, `brief`)
+### Tier A: Triple Parallel Review (`study-guide`, `design-doc`, `brief`)
 
-#### Shared `study` Boundary Precedents (Binding on All 3 Reviewers)
+#### Shared `study-guide` Boundary Precedents (Binding on All 3 Reviewers)
 - **Editorial Framing vs. Domain Claims**: Organizational statements (*"This guide organizes the topic into three parts"*) belong to `review-logic`/`review-prose`, NOT `review-fact`. Substantive domain claims (*"The statute establishes three legal elements"*) require `claim_id` + `source_ids` verified by `review-fact`.
 - **`STRUCTURE_GAP` vs. `EVIDENCE_GAPS`**: When a legacy `evidence-pack.md` or `closed-corpus` lacks explicit problem/assumption/structure facets or optional numerical examples, graceful shortening of Section 2 (with a transparent note in Section 5) or omitting an example is a `STRUCTURE_GAP`—never emit `EVIDENCE_GAPS` or trigger `deep-research mode=delta` solely for missing decomposition framing or optional examples.
 
 #### Reviewer 1 — Fact & Source Auditor (`review-fact`)
-- **`study` (`source_scope=evidence-pack`)**: Verify every load-bearing claim traces to `claim_id`/`source_ids`, zero fabricated URLs, original numerical precision, Evidence Family integrity (no fake multi-source claims from one family), `AS_OF` dates, and preserved `conflicts[]`.
+- **`study-guide` (`source_scope=evidence-pack`)**: Verify every load-bearing claim traces to `claim_id`/`source_ids`, zero fabricated URLs, original numerical precision, Evidence Family integrity (no fake multi-source claims from one family), `AS_OF` dates, and preserved `conflicts[]`.
   - **Section 2 (Decomposition)**: Audit by **scope/extension equivalence**—verify plain functional phrasing does not exceed the cited `claim_id` boundary, without rejecting accurate functional descriptions merely for omitting low-level jargon. Verify every Mermaid edge reflects a sourced relationship (`kind: structure` or `concepts[].prereqs`).
   - **Dual-Track Illustrations**: Exempt explicitly tagged `[依規則推演示例]` deductive walkthroughs in formal/mathematical domains from external-source lookup (defer correctness verification to `review-logic`). Flag any unsourced synthetic numbers in empirical domains (clinical, legal, market, historical) as `Blocker`.
   - **`deep` Section-Head Anchors**: When present, verify each 2–3 sentence local sub-problem/assumption anchor cites a grounded `claim_id`/source.
@@ -47,7 +49,7 @@ drafter's own self-check alone.
 - **`brief` / `closed-corpus`**: Audit strict fidelity to the supplied source files—flag any extrapolation, invented claim, or dropped contradiction.
 
 #### Reviewer 2 — Structure & Rigor Critic (`review-logic`)
-- **`study`**:
+- **`study-guide`**:
   - Audit **scoped define-before-use**: Section 3 Core Glossary topologically ordered by `prereqs` and strictly capped at **5–10 cross-unit backbone terms**; Section 4 strictly define-before-use with zero forward undefined terms; each term defined fully **once** across the document; **topological prerequisite order overrides unit grouping** whenever they conflict.
   - Audit **Section 2 structural chunking**: 1–3 core problems, 2–4 key assumptions, up to 5 domain-adapted structural units (accept fewer when evidence warrants); Mermaid accurately matches the domain topology (no invented directional arrows when only grouping is supported).
   - Audit **derivation rigor & pacing**: zero skipped logical steps (every `A -> B` explicit), arithmetic/logical correctness of any `[依規則推演示例]` walkthroughs, `light` vs `deep` scope compliance (no per-section anchors in `light`; enforce the **non-repetition clause** in `deep` so anchors appear only when a strictly narrower local constraint exists), and zero quizzes/reflection questions.
@@ -56,7 +58,7 @@ drafter's own self-check alone.
 
 #### Reviewer 3 — Clarity, Zero-Filler & Prose Editor (`review-prose`)
 - Audit strict compliance with `references/unslop-core.md`: flag every filler phrase (贅字), AI buzzword (`閉環`, `賦能`, `抓手`, `編排器`, `降噪`, `痛點`, `心智模型`, `UX 摩擦`, etc.), translationese, nominalization stack, nested parenthetical rescue clause, and English clarity violation.
-- **`study` specific**: Act as an intelligent adult with **zero domain background**—flag any undefined term used prematurely in Section 4 (or leaking into Section 2 without functional clarity), any paragraph packing more than one logical step or overloading cognitive density (~2–4 sentence target, no multi-term dumps), and any violation of the 5 banned devices (**metaphors/analogies, "one-sentence ELI5", appeals to common sense, diachronic historical storytelling, or quizzes**).
+- **`study-guide` specific**: Act as an intelligent adult with **zero domain background**—flag any undefined term used prematurely in Section 4 (or leaking into Section 2 without functional clarity), any paragraph packing more than one logical step or overloading cognitive density (~2–4 sentence target, no multi-term dumps), and any violation of the 5 banned devices (**metaphors/analogies, "one-sentence ELI5", appeals to common sense, diachronic historical storytelling, or quizzes**).
   - Enforce the two explicit boundaries: (a) Section 2 I/O functional role descriptions != ELI5; (b) **Synchronic vs. Diachronic Test**—present-tense structural tension framing is allowed, while timeline dates or evolution phrasing (`早期`/`後來`/`演進`/`originally`/`later`/`evolved`) are forbidden unless a historical version is the primary subject.
 - **`design-doc` specific**: Enforce crisp, direct technical English (preserving verbatim source strings with English context).
 

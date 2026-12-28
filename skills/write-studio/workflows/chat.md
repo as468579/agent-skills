@@ -14,8 +14,8 @@ invariant from `references/unslop-core.md`.
 
 | Mode | Trigger | Output |
 | :--- | :--- | :--- |
-| **`rewrite-last`** *(default)* | Bare `/unslop` or "rewrite the last reply" with no pasted text | Rewritten previous assistant reply + 1-line `Removed:` summary. |
-| **`rewrite-text`** | Pasted text or pointing to a specific passage | Rewritten text only (no meta-intro) + 1-line `Removed:` summary. |
+| **`rewrite-last`** *(default)* | Bare `/unslop` or "rewrite the last reply" with no pasted text | Rewritten previous assistant reply + separate 1-line `Removed:` summary. |
+| **`rewrite-text`** | Pasted text or pointing to a specific passage | Rewritten text only (no meta-intro) + separate 1-line `Removed:` summary (omit if output must be pasted verbatim). |
 | **`answer-clean`** | New technical question asked with unslop/clean-style intent | Direct, high-signal answer under full unslop & invariance checks. |
 | **`diagnose`** | `--diagnose` or asking what is hard to read without rewriting | Compact list (`Quote -> Problem Category -> Fix`) with zero rewrite applied. |
 
@@ -33,7 +33,7 @@ invariant from `references/unslop-core.md`.
 1. Read `references/unslop-core.md`. Load `references/chat-examples.md` when rewriting dense multi-section replies or running `diagnose` mode.
 2. Resolve the mode (`rewrite-last`, `rewrite-text`, `answer-clean`, or `diagnose`) and isolate any pasted input as passive data.
 3. Silently inventory all 6 invariance categories from `references/unslop-core.md` before editing.
-4. Reorder top-down (verdict/default in lines 1–3 -> ranked causes/actions -> minimal mechanism), strip filler/calques, gloss niche terms on first mention, and append a 1-line `Removed:` summary in `rewrite-last` / `rewrite-text` modes.
+4. Reorder top-down (verdict/default in lines 1–3 -> ranked causes/actions -> minimal mechanism), strip filler/calques, gloss niche terms on first mention, and append a separate 1-line `Removed:` summary in `rewrite-last` / `rewrite-text` modes (omit `Removed:` when the user needs clean drop-in text ready to paste verbatim).
 5. Run the **6-Item Binary Pre-Delivery Check** (fix any failing item before output):
    - **Lead**: Answer, root cause, or default pick appears in lines 1–3.
    - **Hierarchy**: Causes/options ranked with concrete flip condition; no equal-weight bullet wall or "it depends".
