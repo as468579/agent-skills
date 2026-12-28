@@ -8,6 +8,7 @@ Distill user-supplied closed-corpus material (papers, statutes, contracts, repor
 
 - **`source_scope`**: Typically `closed-corpus` (or an existing `evidence-pack.md`). Do not pull in outside web facts or extrapolate beyond supplied material.
 - **Language**: Match the user's conversation or requested target language (ask if ambiguous), preserving original technical terms, statutory citations, and verbatim quotes where load-bearing.
+- **Prose Hygiene**: Obey `references/unslop-core.md`.
 
 ---
 
@@ -25,5 +26,5 @@ Distill user-supplied closed-corpus material (papers, statutes, contracts, repor
 - **Tier A (3 parallel independent heterogeneous reviewers)**, max 2 cycles:
   1. Strict source fidelity (no over-claiming, no dropped contradictions, exact locators).
   2. Structural completeness (all load-bearing points captured cleanly).
-  3. Zero-filler, zero-buzzword, zero-translationese prose edit.
-- See [review-tiers.md](../review-tiers.md).
+  3. Zero-filler, zero-buzzword, zero-translationese prose edit (`references/unslop-core.md`).
+- See `references/review-tiers.md`.

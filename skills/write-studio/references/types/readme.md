@@ -27,11 +27,11 @@ Optimize for fast execution rather than pedagogical derivation:
 ## 3. Grounding & Prose Rules
 
 - Verify every command, flag, file path, and env variable against the actual codebase or supplied inputs. Never guess CLI options.
-- Obey [prose-baseline.md](../prose-baseline.md): zero filler (贅字), zero buzzwords, direct imperative verbs.
-- Exclude trivial edits (<~10 lines or typo fixes)—do not invoke `write-doc` for those.
+- Obey `references/unslop-core.md`: zero filler (贅字), zero buzzwords, direct imperative verbs, preconditions before actions.
+- Exclude trivial edits (fewer than 10 lines or typo fixes)—do not invoke `write-studio` `doc` mode for those.
 
 ---
 
 ## 4. Review Requirement
 
-- **Tier B (1 independent heterogeneous reviewer)**, max 2 cycles: verifies command/path/prerequisite accuracy against source context and enforces zero-filler, zero-buzzword clarity. See [review-tiers.md](../review-tiers.md).
+- **Tier B (1 independent heterogeneous reviewer)**, max 2 cycles: verifies command/path/prerequisite accuracy against source context and enforces zero-filler, zero-buzzword clarity. See `references/review-tiers.md`.

@@ -1,6 +1,6 @@
 # Before / After / Keep Examples (Bilingual Engineering Chat)
 
-Reference examples for `rewrite-last`, `rewrite-text`, `answer-clean`, and `diagnose` modes.
+Reference examples for `write-studio` `chat` mode (`rewrite-last`, `rewrite-text`, `answer-clean`, and `diagnose`).
 
 ---
 

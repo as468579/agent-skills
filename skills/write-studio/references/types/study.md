@@ -39,7 +39,7 @@ Write a highly readable, logically stacked study document for an **intelligent a
 4. **Language**:
    - Write in **natural, fluent Taiwan Traditional Chinese** by default (switch to English only if the user explicitly asks for English).
    - Attach the original English technical term in parentheses on first formal mention (e.g., `殖利率（Yield）`).
-   - Strictly obey [prose-baseline.md](../prose-baseline.md): zero filler (贅字), zero AI buzzwords, zero translationese.
+   - Strictly obey `references/unslop-core.md`: zero filler (贅字), zero AI buzzwords, zero translationese.
 
 ---
 
@@ -70,4 +70,4 @@ Write a highly readable, logically stacked study document for an **intelligent a
 
 ## 4. Review Requirement
 
-- **Always Tier A (3 parallel independent heterogeneous reviewers)** for **both** `light` and `deep` modes, max 2 automatic cycles. See [review-tiers.md](../review-tiers.md).
+- **Always Tier A (3 parallel independent heterogeneous reviewers)** for **both** `light` and `deep` modes, max 2 automatic cycles. See `references/review-tiers.md`.

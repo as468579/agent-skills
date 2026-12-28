@@ -9,6 +9,7 @@ Author or overhaul lookup-optimized reference documentation for HTTP endpoints, 
 - **Language**: Concise, exact **English** technical prose.
 - **Lookup-First Design**: Readers jump directly to one endpoint, function, or schema—do not write sequential tutorial prose, analogies, or motivational filler.
 - **Identifier Exactness**: Match every route, method, parameter name, type, enum value, status code, and default verbatim against the source code or schema.
+- **Prose Hygiene**: Obey `references/unslop-core.md`.
 
 ---
 
@@ -24,4 +25,4 @@ Author or overhaul lookup-optimized reference documentation for HTTP endpoints, 
 
 ## 3. Review Requirement
 
-- **Tier B (1 independent heterogeneous reviewer)**, max 2 cycles: cross-checks every signature, type, constraint, error code, and example against source code/schema and trims filler. See [review-tiers.md](../review-tiers.md).
+- **Tier B (1 independent heterogeneous reviewer)**, max 2 cycles: cross-checks every signature, type, constraint, error code, and example against source code/schema and trims filler. See `references/review-tiers.md`.
