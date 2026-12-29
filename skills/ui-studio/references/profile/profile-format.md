@@ -75,7 +75,7 @@ List only verified repo components with import paths and key props/variants:
 
 ## 5. `checks.json` (Zero-Prompt-Token Mechanized Rules)
 
-Rules graduated from `retro` into deterministic static checks executed by `ui-verify/scripts/checks.mjs`:
+Rules graduated from `retro` into deterministic static checks executed by `scripts/checks.mjs`:
 
 ```json
 {

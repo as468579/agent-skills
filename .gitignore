@@ -6,8 +6,7 @@ Thumbs.db
 *.tmp
 .env
 .env.*
-skills/write-studio/references/local-adapter.md
-skills/deep-research/references/local-adapter.md
+skills/*/references/local-adapter.md
 skills/grill-me/
 skills/grilling/
 AGENTS.md

@@ -61,11 +61,11 @@ To eliminate both dual-file drift (`01-spec.md` vs `contract.json`) and zero-dep
 
 Models author **only** `01-spec.md` (with embedded `ui-contract`) and `04-critique.json`. All other machine artifacts are emitted by scripts:
 
-1. **`run.json`** (`ui-pipeline/scripts/run.mjs`):
+1. **`run.json`** (`scripts/run.mjs`):
    - `run_id`, `repo`, `lane`, `status`, `current_stage`, `iterations`, `critic_polish_used`, `baseline_errors`, `profile_hash`, `best_checkpoint`, `fingerprint_history[]`, `gates{}`.
-2. **`03-verify.json`** (`ui-verify/scripts/report.mjs`):
+2. **`03-verify.json`** (`scripts/report.mjs`):
    - `tree_hash`, `tier` (`T2-mcp | T2-playwright | T1.5-dom-test | T1-static-only`), `visual_verified` (boolean), `env_flags[]` (`env:font-missing`, `env:offline-stubbed`, `blocked:auth`), `counts: {P0, P1, P2, P3}`, `acceptance_results[]`, `findings[]`, `screenshots[]`.
 3. **`04-critique.json`** (`ui-critic`):
    - `isolation_level` (`L2 | L1 | L0`), `visual_inputs[]` (<=6 images), `blocking_findings[{id, rule_id, severity, region, acceptance_id, evidence, fix_hint}]`, `advisory_notes[]`, `reference_scores{}` (informational only, never a gate), `verdict` (`pass | revise | conditional`).
-4. **`handoff.md`** (`ui-pipeline/scripts/run.mjs finalize`):
+4. **`handoff.md`** (`scripts/run.mjs finalize`):
    - Final status, lane, iterations used, achieved verification tier, key screenshot paths, residual P2/P3 notes, and retro candidates (if any).

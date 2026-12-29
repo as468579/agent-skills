@@ -20,6 +20,8 @@ Analyze each qualifying benchmark skill across these six dimensions, keeping onl
 - Reject unrequested third-party CLI or package installation dependencies (`npx ...`, `brew install ...`, etc.) unless the user explicitly wants them.
 - Discard hardcoded model version IDs and vague model adjectives (`"capable"`, `"strong"`) borrowed from external benchmarks; omit model rules by default or use abstract tiers (`flagship`/`balanced`/`fast`) in a structured `## Model Policy`.
 - Reject contradictory features when merging multiple benchmarks—resolve conflicts cleanly rather than bolting both approaches together.
+- Require a Step 0 optional `references/local-adapter.md` hook (skip silently if absent), explicit allowed override slots + precedence, and dedicated `references/` files for volatile environment catalogs whenever the skill touches model selection, external retrieval, templates, VCS/commit formats, or workspace I/O.
+- Default generated artifacts to session scratch/artifact paths (never source trees), prefer live fetch + fail-closed over frozen external templates, and compose sibling skills by explicit file path rather than auto-discovery.
 
 ## 2. Scope & Portability Placement (Two Orthogonal Axes)
 
@@ -59,6 +61,7 @@ Present this concise proposal in chat and **wait for user confirmation** before 
 
 2. **Proposed New Skill Blueprint**:
    - **Name**: `<proposed-skill-name>`
+   - **Invocation Mode**: `auto` (default) or `manual-only` (set `disable-model-invocation: true` in frontmatter and prefix `description` with `Explicit invocation only (invoke via /<skill-name>); do not auto-trigger.`)
    - **Trigger Scope**: Positive trigger conditions + explicit negative boundaries.
    - **Scope & Target Path**: `Global` (`~/.agents/skills/<skill-name>/`) | `Project` (`<repo>/.agents/skills/<skill-name>/`) | `Split` *(or opt-in synced copy / confirmed single-platform native path)* — 1-line content-coupling rationale.
    - **Portability**: `Cross-platform` (default; isolated optional adapters if helpful) or `Single-platform (<platform>)` — if restricted, state (1) the unavoidable technical blocker, (2) why a portable core + adapter is unviable, and (3) target platform scope and directory, then request confirmation below.
@@ -77,9 +80,10 @@ Present this concise proposal in chat and **wait for user confirmation** before 
 
 Run this checklist immediately after writing the approved skill files:
 
+- [ ] **Repo Validator**: Run `python3 -B scripts/validate_repo.py` (when present in the repo) and confirm exit code `0`.
 - [ ] **Frontmatter**: Valid YAML with lowercase hyphenated `name` and trigger-focused `description` (includes positive intents, negative boundary, and no full workflow spoiler).
 - [ ] **Progressive Disclosure**: `SKILL.md` is concise (<500 lines, ideally ~60–150 lines) and every relative link to `references/` or `scripts/` resolves to an existing file.
-- [ ] **Portability & Scope Hygiene**: Open Agent Skills layout; no unconfirmed single-platform lock-in (uses generic capabilities or isolated optional adapters); no unrequested external CLI installs; no hardcoded machine/user paths; no repo-specific assumptions leaked into a Global skill; UTF-8 encoding and forward-slash relative links.
+- [ ] **Portability & Scope Hygiene**: Open Agent Skills layout; no unconfirmed single-platform lock-in (uses generic capabilities or isolated optional adapters); Step 0 optional `references/local-adapter.md` hook + override precedence when touching model selection, retrieval, templates, VCS/commit formats, or workspace I/O; volatile environment catalogs isolated in `references/`; generated artifacts default to session scratch/artifact paths (never source trees); live fetch + fail-closed over frozen external templates; sibling skills composed by file path; no unrequested external CLI installs; no hardcoded machine/user paths; no repo-specific assumptions leaked into a Global skill; UTF-8 encoding and forward-slash relative links.
 - [ ] **Trigger Dry-Run**: Mentally verify 2 realistic prompts that **should** trigger the skill and 2 nearby prompts that **must NOT** trigger it; tighten `description` if any case is ambiguous (and ensure platform scope is declared in `description` if a single-platform skill lives in a shared directory).
 - [ ] **Canonical Placement & Platform Gate**: Folder `<skill-name>` matches frontmatter `name`; written only to the confirmed Scope & Target Path (resolving `~` to the OS home directory) without overwriting an existing same-name skill; no unrequested dual copy or unauthorized links/copies in other clients' directories; any single-platform restriction or opt-in sync was explicitly justified and confirmed by the user.
 - [ ] **Model Policy Hygiene**: No hardcoded model version IDs or vague model adjectives; model rules omitted by default unless essential, and when present use the standard 4-key `## Model Policy` (`Scope`/`Tier`/`Diversity`/`Fallback`, abstract tiers only).

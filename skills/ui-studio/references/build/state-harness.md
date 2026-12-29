@@ -20,7 +20,7 @@ Choose the highest-tier mechanism already supported by the repository:
        "stress-cjk": [{ "url": "**/api/items*", "status": 200, "bodyFile": "stress-cjk.json" }]
      }
      ```
-   - `ui-verify/scripts/capture.mjs` loads `routes.json` without touching a single line of product code.
+   - `scripts/capture.mjs` loads `routes.json` without touching a single line of product code.
 3. **Existing DOM / Component Unit Tests (SSR / RSC Fallback)**:
    - When Server Components or server-side loaders fetch data before the browser can intercept requests (and Storybook is absent), add/run component tests using the repo's existing Vitest/Jest + Testing Library harness to verify all state branches (`T1.5-dom-test`).
 4. **Authenticated Routes**:
