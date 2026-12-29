@@ -1,6 +1,8 @@
 ---
 name: deep-research
+disable-model-invocation: true
 description: >-
+  Explicit invocation only (invoke via /deep-research); do not auto-trigger.
   Runs multi-model primary-source research and cross-validation across any
   domain (science, finance, law, medicine, history, engineering) to produce a
   verifiable evidence-pack.md with live-checked URLs, Evidence Families, AS_OF

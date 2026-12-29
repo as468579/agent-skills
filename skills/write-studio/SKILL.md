@@ -1,6 +1,7 @@
 ---
 name: write-studio
-description: "Unified engineering writing workbench for explicit prose cleanup, Git commit message drafting, and standalone technical documents (study-guide, design-doc, readme, api-spec, source brief) with independent review. Use for 去 AI 味、改寫上一則回答、去翻譯腔、精簡回覆、寫 commit message、提交訊息、寫文件、撰寫設計文件、寫 README、寫 API 規格、來源簡報文件, unslop, rewrite reply, commit message, write doc, design doc, study guide, source brief. Do NOT use for everyday chat replies, modifying source code, reviewing others' code or PRs, minor doc typo tweaks of fewer than 10 lines, or open web research."
+disable-model-invocation: true
+description: "Explicit invocation only (invoke via /write-studio); do not auto-trigger. Unified engineering writing workbench for explicit prose cleanup, Git commit message drafting, and standalone technical documents (study-guide, design-doc, readme, api-spec, source brief) with independent review. Use for 去 AI 味、改寫上一則回答、去翻譯腔、精簡回覆、寫 commit message、提交訊息、寫文件、撰寫設計文件、寫 README、寫 API 規格、來源簡報文件, unslop, rewrite reply, commit message, write doc, design doc, study guide, source brief. Do NOT use for everyday chat replies, modifying source code, reviewing others' code or PRs, minor doc typo tweaks of fewer than 10 lines, or open web research."
 ---
 
 # Write Studio

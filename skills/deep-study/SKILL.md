@@ -1,6 +1,8 @@
 ---
 name: deep-study
+disable-model-invocation: true
 description: >-
+  Explicit invocation only (invoke via /deep-study); do not auto-trigger.
   Coordinates end-to-end learning of any unfamiliar topic or domain (finance,
   law, medicine, physics, history, engineering, AI) from first principles for an
   intelligent adult with zero prior background. Asks Light vs. Deep (no silent

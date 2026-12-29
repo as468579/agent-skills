@@ -1,6 +1,8 @@
 ---
 name: model-router
+disable-model-invocation: true
 description: >-
+  Explicit invocation only (invoke via /model-router); do not auto-trigger.
   Routes coding, debugging, research, and documentation tasks to the most
   token-efficient model by task specialty across Antigravity, Claude Code,
   Cursor, and Codex. Use when decomposing multi-step work, choosing which model
