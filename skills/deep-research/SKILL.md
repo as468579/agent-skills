@@ -17,6 +17,11 @@ description: >-
 
 Collect, cross-verify, and structure primary-source evidence across any domain using a multi-model panel, outputting a portable `evidence-pack.md` (`contract: evidence-pack/1`).
 
+> **Optional local adapter**: If `references/local-adapter.md` exists in this
+> skill directory, read it first and apply its environment-specific
+> confidentiality, source-routing, and workspace guardrails before dispatching
+> workers.
+
 ## Model Policy
 
 - **Scope**: Multi-model primary-source retrieval panels (`mode=full` and `mode=delta`; non-panel helper steps fall through to `model-router`).
