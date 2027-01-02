@@ -9,6 +9,7 @@ invariant from `references/unslop-core.md`.
 - **Invariance Over Brevity**: Adding a missing file path or plain-language gloss is an improvement, not slop. Never drop facts or constraints to shorten text.
 - **No-Op When Already Clear**: If the target text is already direct, concrete, and structurally sound, return it unchanged and explain why in one line instead of swapping words to look active.
 - **Same-Context Verification**: Run the invariance check inside the current session where tool and code context live; do not delegate active technical replies to a context-blind subagent.
+- **Anti-Rigidity Escape Valve**: If applying a stylistic sentence-craft rule makes a sentence stiffer or harder to parse, rewrite another way or keep the clearer original phrasing (without relaxing hard bans or `references/unslop-core.md` Section 3).
 
 ## Modes
 

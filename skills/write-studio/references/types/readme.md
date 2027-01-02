@@ -27,7 +27,8 @@ Optimize for fast execution rather than pedagogical derivation:
 ## 3. Grounding & Prose Rules
 
 - Verify every command, flag, file path, and env variable against the actual codebase or supplied inputs. Never guess CLI options.
-- Obey `references/unslop-core.md`: zero filler (贅字), zero buzzwords, direct imperative verbs, preconditions before actions.
+- Obey `references/unslop-core.md`: zero filler (贅字), zero buzzwords, direct imperative verbs.
+- **Preconditions Before Actions**: Put prerequisites and warnings ahead of the command or step they guard, and strip ease/politeness fillers (*just, simply, easily, quickly, please*) from procedural instructions.
 - Exclude trivial edits (fewer than 10 lines or typo fixes)—do not invoke `write-studio` `doc` mode for those.
 
 ---
